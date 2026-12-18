@@ -21,8 +21,8 @@ export default function Privacy() {
         <h2>Local-first by design</h2>
         <p>
           Loki-Daty is a local-first reminder app. No account is required. There is no
-          cloud sync. Event names, dates, notes, reminders, profile images, and backups
-          are stored and handled locally on your device.
+          cloud sync. Event names, dates, notes, reminders, photos, and Time Capsule
+          content are handled locally on your device.
         </p>
       </section>
 
@@ -42,11 +42,33 @@ export default function Privacy() {
           <li>Event names, dates, and notes</li>
           <li>Reminder settings</li>
           <li>Profile images you select</li>
+          <li>Time Capsule letters and any photo or existing audio file you attach</li>
           <li>Backup or export files you create</li>
         </ul>
         <p>
-          Profile images and other files are user-selected. Backup and export files are
-          under your control; you decide when to create, share, move, or delete them.
+          You choose which photos and files to use. Card Studio can save a PNG to the
+          Loki-Daty album in your Android Gallery or pass it to the app or person you
+          choose in the Android share sheet. Copies saved to Gallery, sent elsewhere,
+          or backed up by another app are managed outside Loki-Daty.
+        </p>
+        <p>
+          ZIP backups may contain readable Time Capsule letters and their attachments.
+          A Capsule's opening date is an in-app restriction, not encryption. Keep
+          backups in a trusted location and share them only with people you trust.
+        </p>
+      </section>
+
+      <section>
+        <h2>Website demos and preferences</h2>
+        <p>
+          The website demos process selected photos, card text, and letters in your
+          browser tab. The site does not upload them or store the drafts after a
+          reload. A PNG you download remains on your device until you delete it.
+          Your browser may remember your language and theme using local storage.
+        </p>
+        <p>
+          The website loads fonts from Google Fonts. It does not send demo text,
+          photos, or letters with those requests.
         </p>
       </section>
 
@@ -56,6 +78,11 @@ export default function Privacy() {
           Notification permission is used only to deliver local reminders on your
           device. Loki-Daty does not intentionally request camera, contacts, location,
           microphone, SMS, or broad modern media permissions.
+        </p>
+        <p>
+          Android's system file picker limits the app to the files you select.
+          Older Android versions may ask for storage access when you save a card to
+          Gallery. Attaching an existing audio file does not record from the microphone.
         </p>
         <p>
           The app may rely on platform or Expo libraries required for normal app

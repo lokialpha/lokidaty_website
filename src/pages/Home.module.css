@@ -29,6 +29,24 @@
 
 .home section[id] { scroll-margin-top: 95px; }
 
+:global(html[lang='my']) .home {
+  --display: 'Fraunces', var(--my-font);
+}
+:global(html[lang='my']) .home :is(h1, h2, h3, .eyebrow, .heroMeta, .artIndex, .stageMeta, .strip a, .strip > div > span) {
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+:global(html[lang='my']) .home h1 {
+  max-width: 18ch;
+  font-size: clamp(2.15rem, 4.8vw, 4.3rem);
+}
+:global(html[lang='my']) .home :is(.sectionHeader h2, .release h2, .download h2) {
+  font-size: clamp(1.9rem, 4.4vw, 3.65rem);
+}
+:global(html[lang='my']) .home :is(button, input, textarea, .primary, .textLink, .fileButton, .weekday, .calendarEvent small, .calendar header p, .envelope > p) {
+  font-family: 'Plus Jakarta Sans', var(--my-font);
+}
+
 .hero, .strip, .studio, .capsule, .release, .download {
   width: min(100% - 2 * clamp(1rem, 5vw, 4rem), 1240px);
   margin-inline: auto;
@@ -168,7 +186,7 @@
 .cardStage, .capsuleStage { display: flex; flex-direction: column; align-items: center; gap: 1.65rem; justify-content: center; position: relative; padding: clamp(1rem, 4vw, 2.5rem); }
 .cardStage { background: radial-gradient(circle at 20% 10%, #fbe9cb, transparent 65%), #efcfbf; color: #654332; }
 .stageMeta { width: 100%; font: 700 .65rem/1.3 ui-monospace, monospace; letter-spacing: .08em; z-index: 1; }
-.cardStage > svg { width: min(100%, 360px); height: auto; border-radius: 4px; box-shadow: 0 16px 36px #66312830; flex: none; }
+.cardStage > svg { width: min(100%, 360px); height: auto; border-radius: 1.35rem; box-shadow: 0 16px 36px #66312830; flex: none; }
 
 .controls { display: flex; flex-direction: column; align-items: stretch; gap: 1rem; padding: clamp(1rem, 3.4vw, 2.4rem); min-width: 0; }
 .controls fieldset { border: 0; min-width: 0; }
@@ -188,7 +206,26 @@
   font-weight: 700;
 }
 .choices button[aria-pressed='true'] { background: #dcebc9; border-color: #72896a; color: #263f2a; }
-.swatch { width: .85rem; height: .85rem; border: 1px solid #4135244d; border-radius: 50%; }
+.designGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; padding: .25rem; }
+.designGrid button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .18rem;
+  min-width: 0;
+  min-height: 88px;
+  padding: .2rem .25rem .4rem;
+  border-radius: .85rem;
+  font-size: .76rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.designGrid button[aria-pressed='true'] { outline: 2px solid #527448; outline-offset: 2px; }
+:global([data-theme='dark']) .designGrid button[aria-pressed='true'] { outline-color: var(--green); }
+.home .designGrid button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.designGrid button > svg:not(.designCheck) { width: min(100%, 80px); height: auto; }
+.designCheck { position: absolute; top: .25rem; right: .25rem; padding: 2px; border-radius: 50%; background: var(--green); color: var(--forest); }
 .inputRow { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .6rem; }
 .controls :is(input:not([type='file']), textarea) {
   display: block;

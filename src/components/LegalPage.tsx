@@ -4,12 +4,13 @@ import styles from './LegalPage.module.css'
 type LegalPageProps = {
   title: string
   effectiveDate?: string
+  lang?: 'en' | 'my'
   children: ReactNode
 }
 
-export default function LegalPage({ title, effectiveDate, children }: LegalPageProps) {
+export default function LegalPage({ title, effectiveDate, lang = 'en', children }: LegalPageProps) {
   return (
-    <main className={styles.main}>
+    <main lang={lang} className={styles.main}>
       <article className={styles.container}>
         <h1 className={styles.title}>{title}</h1>
         {effectiveDate ? (

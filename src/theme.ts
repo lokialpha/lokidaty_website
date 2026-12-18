@@ -9,8 +9,20 @@ export function getSystemTheme(): Theme {
 
 export function getStoredTheme(): Theme | null {
   if (typeof window === 'undefined') return null
-  const stored = localStorage.getItem(THEME_STORAGE_KEY)
-  return stored === 'light' || stored === 'dark' ? stored : null
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY)
+    return stored === 'light' || stored === 'dark' ? stored : null
+  } catch {
+    return null
+  }
+}
+
+export function storeTheme(theme: Theme): void {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme)
+  } catch {
+    // The tab can still use the selected theme without persistent storage.
+  }
 }
 
 export function resolveTheme(): Theme {

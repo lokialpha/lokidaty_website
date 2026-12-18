@@ -160,6 +160,14 @@ html {
   scroll-behavior: smooth;
 }
 
+:lang(my) {
+  --my-font: 'Noto Sans Myanmar', 'Myanmar Sangam MN', 'Myanmar Text', 'Padauk', sans-serif;
+}
+
+html[lang='my'] body, button[lang='my'] {
+  font-family: 'Plus Jakarta Sans', var(--my-font);
+}
+
 #features,
 #how-it-works,
 #screenshots,

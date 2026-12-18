@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { applyTheme, getStoredTheme, resolveTheme, THEME_STORAGE_KEY, type Theme } from '../theme'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { applyTheme, getStoredTheme, resolveTheme, storeTheme, type Theme } from '../theme'
 
 interface ThemeContextValue {
   theme: Theme
@@ -11,10 +11,12 @@ const ThemeContext = createContext<ThemeContextValue | null>(null)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() => resolveTheme())
+  const manuallySelected = useRef(false)
 
   const setTheme = useCallback((next: Theme) => {
+    manuallySelected.current = true
     setThemeState(next)
-    localStorage.setItem(THEME_STORAGE_KEY, next)
+    storeTheme(next)
     applyTheme(next)
   }, [])
 
@@ -29,7 +31,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)')
     const handleChange = () => {
-      if (!getStoredTheme()) {
+      if (!manuallySelected.current && !getStoredTheme()) {
         setThemeState(media.matches ? 'dark' : 'light')
       }
     }

@@ -113,6 +113,25 @@
   height: 44px;
 }
 .actions > button:hover { color: var(--nav-ink); background: var(--nav-panel); border-color: var(--nav-line); }
+.language {
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--nav-line);
+  border-radius: 99px;
+  background: var(--nav-track);
+}
+.language button {
+  color: var(--nav-muted);
+  border-radius: 99px;
+  min-height: 38px;
+  padding: .15rem .45rem;
+  font-family: var(--font-family);
+  font-size: .73rem;
+  font-weight: 800;
+}
+.language button[aria-pressed='true'] { color: var(--nav-active-ink); background: var(--nav-active); }
+.language button[lang='my'] { font-family: var(--my-font); }
 .menuToggle { display: grid; place-items: center; }
 .menuToggle[aria-expanded='true'] { background: var(--nav-active); color: var(--nav-active-ink); border-color: transparent; }
 .menuToggle svg { animation: iconIn .22s ease-out; }
@@ -172,6 +191,16 @@
   .nav { display: block; }
   .ctaButton { display: inline-flex; }
   .menuToggle, .mobileMenu { display: none; }
+}
+
+@media (max-width: 390px) {
+  .actions { gap: .3rem; }
+  .actions > button { width: 38px; height: 38px; }
+  .language button { padding-inline: .32rem; }
+}
+
+@media (max-width: 360px) {
+  .logoText { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

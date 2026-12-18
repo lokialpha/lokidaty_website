@@ -1,8 +1,10 @@
 import { useTheme } from '../context/ThemeProvider'
+import { useLanguage } from '../context/language'
 import styles from './ThemeToggle.module.css'
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
+  const { language } = useLanguage()
   const isDark = theme === 'dark'
 
   return (
@@ -10,7 +12,7 @@ export default function ThemeToggle() {
       type="button"
       className={styles.toggle}
       onClick={toggleTheme}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={language === 'my' ? (isDark ? 'အလင်းရောင်ပုံစံ သုံးရန်' : 'အမှောင်ပုံစံ သုံးရန်') : (isDark ? 'Switch to light mode' : 'Switch to dark mode')}
       aria-pressed={isDark}
     >
       <span className={styles.icon} aria-hidden="true">
