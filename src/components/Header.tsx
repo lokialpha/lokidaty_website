@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Check, ChevronDown, Globe, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/language'
@@ -7,14 +7,22 @@ import ThemeToggle from './ThemeToggle'
 import navLinks from './navLinks'
 import styles from './Header.module.css'
 
+const languages = [
+  { id: 'en', code: 'EN', label: 'English' },
+  { id: 'my', code: 'MY', label: 'မြန်မာ' },
+] as const
+
 export default function Header() {
   const { language, setLanguage } = useLanguage()
   const my = language === 'my'
   const [menuOpen, setMenuOpen] = useState(false)
+  const [languageOpen, setLanguageOpen] = useState(false)
   const [section, setSection] = useState('')
   const { pathname } = useLocation()
   const header = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
+  const languagePicker = useRef<HTMLDivElement>(null)
+  const languageToggle = useRef<HTMLButtonElement>(null)
   const active = pathname === '/' ? navLinks.findIndex(({ id }) => id === section) : -1
 
   useEffect(() => {
@@ -65,7 +73,21 @@ export default function Header() {
     }
   }, [menuOpen])
 
-  const handleNavClick = () => setMenuOpen(false)
+  useEffect(() => {
+    if (!languageOpen) return
+    function dismiss(event: PointerEvent) {
+      if (event.target instanceof Node && !languagePicker.current?.contains(event.target)) setLanguageOpen(false)
+    }
+    document.addEventListener('pointerdown', dismiss)
+    return () => document.removeEventListener('pointerdown', dismiss)
+  }, [languageOpen])
+
+  const handleNavClick = () => {
+    setMenuOpen(false)
+    setLanguageOpen(false)
+  }
+  const languageLabel = my ? 'ဘာသာစကား' : 'Language'
+  const currentLanguage = my ? languages[1] : languages[0]
 
   function links(mobile = false) {
     return navLinks.map((link, index) => (
@@ -96,9 +118,42 @@ export default function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <div className={styles.language} role="group" aria-label={my ? 'ဝက်ဘ်ဆိုက် ဘာသာစကား' : 'Website language'}>
-            <button type="button" lang="en" aria-label="English" aria-pressed={!my} onClick={() => setLanguage('en')}>EN</button>
-            <button type="button" lang="my" aria-pressed={my} onClick={() => setLanguage('my')}>မြန်မာ</button>
+          <div ref={languagePicker} className={styles.language} onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setLanguageOpen(false)
+          }} onKeyDown={(event) => {
+            if (event.key !== 'Escape' || !languageOpen) return
+            event.stopPropagation()
+            setLanguageOpen(false)
+            languageToggle.current?.focus()
+          }}>
+            <button ref={languageToggle} type="button" className={styles.languageTrigger}
+              aria-label={`${languageLabel}: ${currentLanguage.label}`} aria-expanded={languageOpen}
+              aria-controls={languageOpen ? 'website-language' : undefined}
+              onClick={() => {
+                setMenuOpen(false)
+                setLanguageOpen((open) => !open)
+              }}>
+              <Globe size={17} aria-hidden="true" />
+              <span aria-hidden="true">{currentLanguage.code}</span>
+              <ChevronDown className={styles.languageChevron} size={12} aria-hidden="true" />
+            </button>
+            {languageOpen && (
+              <div id="website-language" className={styles.languagePanel} role="group" aria-label={languageLabel}>
+                <p aria-hidden="true">{languageLabel}</p>
+                {languages.map(({ id, code, label }) => (
+                  <button key={id} type="button" lang={id} aria-pressed={language === id}
+                    onClick={() => {
+                      setLanguage(id)
+                      setLanguageOpen(false)
+                      languageToggle.current?.focus()
+                    }}>
+                    <span className={styles.languageCode} aria-hidden="true">{code}</span>
+                    <span>{label}</span>
+                    {language === id && <Check size={16} strokeWidth={2.5} aria-hidden="true" />}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <ThemeToggle />
           <Link to="/#cta" className={styles.ctaButton} onClick={handleNavClick}>
@@ -112,7 +167,10 @@ export default function Header() {
             aria-label={my ? (menuOpen ? 'မီနူး ပိတ်ရန်' : 'မီနူး ဖွင့်ရန်') : (menuOpen ? 'Close menu' : 'Open menu')}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() => {
+              setLanguageOpen(false)
+              setMenuOpen((open) => !open)
+            }}
           >
             {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
