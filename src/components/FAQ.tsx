@@ -5,7 +5,7 @@ const faqs = [
   {
     question: 'Is Loki-Daty free?',
     answer:
-      'Yes — Loki-Daty is free to download. We offer a generous free tier for personal use.',
+      'Yes. Loki-Daty is free to download on Google Play.',
   },
   {
     question: 'Do I need an account?',
@@ -15,17 +15,22 @@ const faqs = [
   {
     question: 'Which platforms are supported?',
     answer:
-      'Loki-Daty is available now on Android. An iOS version is in development and coming soon.',
+      'This release is for Android. You can try the two demos on this website without installing the app.',
   },
   {
     question: 'How are reminders delivered?',
     answer:
-      'Gentle push notifications arrive days before each event — enough time to plan something thoughtful, never stressful.',
+      'Loki-Daty schedules local Android notifications based on your reminder settings. Allow notifications to receive them.',
   },
   {
-    question: 'Can I sync across devices?',
+    question: 'Can I move my dates to another device?',
     answer:
-      'Not yet. We\'re focused on a beautiful offline-first experience for now, with sync on our roadmap.',
+      'There is no cloud sync. Use Settings to export a backup on the old device and import it on the new one.',
+  },
+  {
+    question: 'What happens to the photos and letters I use in these demos?',
+    answer:
+      'They stay in this tab and are cleared when you reload the page. If you download a card, the PNG stays in your downloads.',
   },
 ]
 

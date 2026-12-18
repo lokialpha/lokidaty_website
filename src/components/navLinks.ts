@@ -1,9 +1,10 @@
+import { CircleHelp, Gift, Hourglass, Sparkles } from 'lucide-react'
+
 const navLinks = [
-  { label: 'Features', href: '/#features' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Screenshots', href: '/#screenshots' },
-  { label: 'Story', href: '/#story' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Card Studio', id: 'card-studio', icon: Gift },
+  { label: 'Time Capsule', id: 'time-capsule', icon: Hourglass },
+  { label: 'What’s New', id: 'whats-new', icon: Sparkles },
+  { label: 'FAQ', id: 'faq', icon: CircleHelp },
 ]
 
 export default navLinks
